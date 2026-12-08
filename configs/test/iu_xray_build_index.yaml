@@ -1,0 +1,6 @@
+extends: ../pretrain/iu_xray_pretrain.yaml
+experiment:
+  version: iu_xray_build_index
+  task: build_index
+runtime:
+  device: cpu

@@ -1,0 +1,54 @@
+experiment:
+  name: mimic_cxr
+data:
+  data_name: mimic_cxr
+  ann_path: 'data/radiology report/mimic_cxr_annotation.json'
+  view_position_embed: 'data/radiology report/view_position.json'
+  images_dir: 'data'
+model:
+  is_multiview_learning: true
+  is_prior_scan: true
+  is_indication: false
+  is_prior_report: true
+  report_style: factual_serialization
+  rad_dino_path: 'data/checkpoints/microsoft/rad-dino'
+  cxr_bert_path: 'data/checkpoints/microsoft/BiomedVLP-CXR-BERT-specialized'
+  distilgpt2_path: 'data/checkpoints/distilbert/distilgpt2'
+  cvt2distilgpt2_path: 'data/checkpoints/mimic_cxr_jpg_chen/cvt_21_to_gpt2/epoch=8-val_chen_cider=0.425092.ckpt'
+  hidden_size: 768
+  num_heads: 8
+  text_encoder_num_layers: 6
+  text_max_length: 100
+  max_length: 100
+  temperature: 0.5
+  mpc_loss_weight: 1.0
+  rag_topk: 3
+  max_sentences: 8
+  reject_threshold: 0.5
+  num_beams: 3
+checkpoint:
+  stage1: results/mimic_cxr/flowchart_v1/pretrain/best_model.ckpt
+  report_bank: results/mimic_cxr/flowchart_v1/train_report_bank
+  stage2: results/mimic_cxr/flowchart_v1/finetune/best_model.ckpt
+  resume: null
+training:
+  pt_lr: 0.000005
+  ft_lr: 0.00005
+  gradient_clip: 0.1
+  accumulate_grad_batches: 2
+  bf16: true
+  lr_patience: 5
+  early_stop_patience: 15
+runtime:
+  device: auto
+  seed: 9233
+  epochs: 50
+  batch_size: 1
+  index_batch_size: 16
+  num_workers: 0
+  print_step: 50
+evaluation:
+  bert_path: 'data/checkpoints/bert-base-uncased'
+  chexbert_path: 'data/checkpoints/chexbert.pth'
+  radgraph_backbone_path: 'data/checkpoints/microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext'
+  radgraph_path: 'data/checkpoints/radgraph'

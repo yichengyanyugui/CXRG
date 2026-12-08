@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+results/
+.conda/
+.venv/
+/data/
+/checkpoints/
+/configs/server/

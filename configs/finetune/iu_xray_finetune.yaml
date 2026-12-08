@@ -1,0 +1,16 @@
+extends: ../base.yaml
+experiment:
+  name: iu_xray
+  version: iu_xray_finetune
+  task: finetune
+data:
+  data_name: twoview_cxr
+  ann_path: 'data/radiology report/iu_xray_annotation.json'
+checkpoint:
+  stage1: results/iu_xray/flowchart_v1/pretrain/best_model.ckpt
+  report_bank: results/iu_xray/flowchart_v1/train_report_bank
+  stage2: results/iu_xray/flowchart_v1/finetune/best_model.ckpt
+runtime:
+  device: cuda
+  batch_size: 1
+  num_workers: 0

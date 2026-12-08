@@ -1,0 +1,15 @@
+# Reference requirements for new environments; do not install over a version-locked server.
+# Audit existing server environments with server/setup_env.sh without installing anything.
+torch>=2.1.2,<2.6
+transformers==4.43.3
+faiss-cpu>=1.7.4,<2
+numpy>=1.24,<2
+pillow>=9
+PyYAML>=6
+pytorch-lightning==2.3.0
+torchmetrics==1.4.0.post0
+pandas>=1.5,<3
+pycocoevalcap==1.2
+radgraph==0.0.9
+scikit-learn>=1.2,<1.7
+matplotlib>=3.7,<4

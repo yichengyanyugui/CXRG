@@ -1,0 +1,4 @@
+extends: ../finetune/iu_xray_finetune.yaml
+experiment:
+  version: iu_xray_test
+  task: test

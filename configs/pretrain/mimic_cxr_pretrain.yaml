@@ -1,0 +1,7 @@
+extends: ../base.yaml
+experiment:
+  task: pretrain
+training:
+  pt_lr: 0.00005
+runtime:
+  batch_size: 4
